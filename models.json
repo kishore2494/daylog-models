@@ -1,0 +1,51 @@
+{
+ "words": {
+  "id": "daylog-words-1",
+  "file": "daylog-words-1.bin",
+  "parts": [
+   [
+    4000000,
+    "d9d1879c08f6d8b4f1ce87907e62435c7f260d5927338f11fe1788426b7ec4ac"
+   ],
+   [
+    4000000,
+    "449d6e329bd3294389393c0fb14f04c2bb3331c3bb6549e9ba06997653ca78bb"
+   ],
+   [
+    4000000,
+    "a7476394afc5114b5274b805919ad89cad5c6ec5df9d8c03248e3e8caa43c487"
+   ],
+   [
+    4000000,
+    "9c0541a6dc0f0accfec8d9eb01f3f054e8b45dd6a3940eb1990fb936db821c7b"
+   ],
+   [
+    4000000,
+    "cad9874433fa4fa7e52266992e22f7268bcc2f9c8668e27d1d5020f60934723d"
+   ],
+   [
+    1481958,
+    "0c09b3ee508bcaabede903b85335ec1a5cd384f6525acef688a37502e45faa7e"
+   ]
+  ],
+  "minApp": 316,
+  "test": [
+   [
+    "I could not sleep last night",
+    "Lay awake until three again",
+    "Bought new shoes"
+   ],
+   [
+    "My boss shouted at me",
+    "The manager was angry with me today",
+    "We cooked pasta together"
+   ],
+   [
+    "Worried about money",
+    "The rent is due and my account is empty",
+    "Long walk by the sea"
+   ]
+  ]
+ },
+ "off": false
+}
