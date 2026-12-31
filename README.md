@@ -1,6 +1,6 @@
 # The models Daylog downloads
 
-Two things are kept here: a small language model ("Understand meaning") and the language files of "Write down what I say".
+Three things are kept here: a small language model ("Understand meaning"), the language files of "Write down what I say", and the photo reader of "Photo to calories".
 
 ## Understand meaning
 
@@ -33,3 +33,16 @@ Turns a recording in the diary into text, on the person's own device. A phone do
 - They learned mainly from [YODAS v3](https://huggingface.co/datasets/espnet/yodas3) (CC BY 3.0) and other public speech named by TinyASR.
 - The file that finds where somebody speaks is [Silero VAD](https://github.com/snakers4/silero-vad) (MIT).
 - No recording of any Daylog user was used.
+
+## Photo to calories
+
+Suggests which dish is on a photo of a plate, on the person's own device. Daylog downloads it once, after a tap. Nothing is ever sent here: neither the photo nor the dish.
+
+- `food.json` names the file in use and lists the fingerprint (sha256) of every piece.
+- `food-eye-2.bin.0` to `.13` are the pieces of one 54.7 MB file.
+
+### Where it comes from
+
+- Made from [SigLIP 2 base patch32-256](https://huggingface.co/google/siglip2-base-patch32-256) by Google (Apache 2.0, see `LICENSE-APACHE-2.0`). Changed: only the picture half is kept, it is rounded to 4 bits, and the names of 295 dishes are stored as finished lists of numbers.
+- Not trained further. The rounding was tuned on about 400 public photos of food; no photo of any Daylog user was used.
+- It suggests a dish, never an amount. The calories in the app come from a table made from the USDA's FNDDS (public domain), not from this file.
