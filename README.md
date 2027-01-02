@@ -1,6 +1,6 @@
 # The models Daylog downloads
 
-Three things are kept here: a small language model ("Understand meaning"), the language files of "Write down what I say", and the photo reader of "Photo to calories".
+Four things are kept here: a small language model ("Understand meaning"), the language files of "Write down what I say", the photo reader of "Photo to calories", and the translator of "Write it in English".
 
 ## Understand meaning
 
@@ -46,3 +46,17 @@ Suggests which dish is on a photo of a plate, on the person's own device. Daylog
 - Made from [SigLIP 2 base patch32-256](https://huggingface.co/google/siglip2-base-patch32-256) by Google (Apache 2.0, see `LICENSE-APACHE-2.0`). Changed: only the picture half is kept, it is rounded to 4 bits, and the names of 295 dishes are stored as finished lists of numbers.
 - Not trained further. The rounding was tuned on about 400 public photos of food; no photo of any Daylog user was used.
 - It suggests a dish, never an amount. The calories in the app come from a table made from the USDA's FNDDS (public domain), not from this file.
+
+## Write it in English (testing)
+
+Turns what somebody said in Tamil into English, on the person's own device. Daylog downloads it once (about 28 MB), after the person picks English. Nothing is ever sent here: neither the Tamil nor the English.
+It makes mistakes: in our test with 60 made-up spoken sentences 46 kept their meaning. So the app keeps the Tamil beside it.
+
+- `english.json` names the files in use and lists the fingerprint (sha256) of every piece.
+- `english/` holds the pieces. They are not kept in this repository: `.github/workflows/pages.yml` fetches them when the page is built, checks each one and cuts it into pieces of 4 MB.
+- To pause the feature for everyone, set `ENGLISH_OFF` to `'yes'` in `.github/workflows/pages.yml`. Texts stay as they were said.
+
+### Where it comes from
+
+- The engine (bergamot-translator) and the Tamil to English model of Firefox Translations by Mozilla, as Firefox downloads them. Unchanged, only packed and cut into pieces. Mozilla Public License 2.0, see `LICENSE-MPL-2.0`. Source code: [mozilla/translations](https://github.com/mozilla/translations).
+- Not trained further by us. No text of any Daylog user was used.

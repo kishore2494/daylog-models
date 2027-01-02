@@ -2,6 +2,7 @@ name: pages
 
 # Puts the site together: the files in this repository (word model) and the language files of "Write down what I say",
 # which are fetched at a pinned revision, checked and cut by the app's own tools/speech-packs.mjs. They are not kept in git.
+# The same for the translator of "Write it in English": tools/english-packs.mjs.
 on:
   push:
     branches: [main]
@@ -11,6 +12,7 @@ permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: false }
 env:
   SPEECH_OFF: 'no'   # 'yes' pauses "Write down what I say" in every app; recordings are kept
+  ENGLISH_OFF: 'no'  # 'yes' pauses "Write it in English" in every app; the texts stay as they were said
 
 jobs:
   site:
@@ -22,10 +24,14 @@ jobs:
         with: { path: site }
       - uses: actions/checkout@v4
         with: { repository: kishore2494/jurnal-app, path: app, sparse-checkout: tools }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }   # 22.15 or newer: english-packs.mjs unpacks zstd
       - run: |
           node app/tools/speech-packs.mjs site
+          node app/tools/english-packs.mjs site ta
           rm -rf site/.git site/.github
           node -e "const f=require('fs'),p='site/speech.json',j=JSON.parse(f.readFileSync(p));if(Object.keys(j.packs).length!==22)process.exit(1);if(process.env.SPEECH_OFF==='yes'){j.off=true;f.writeFileSync(p,JSON.stringify(j)+'\n')}"
+          node -e "const j=JSON.parse(require('fs').readFileSync('site/english.json'));if(Object.keys(j.langs).join()!=='ta')process.exit(1)"
           test -s site/models.json && test "$(du -sm site | cut -f1)" -lt 1000 && du -sm site
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
